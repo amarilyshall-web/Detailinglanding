@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pure Shine Detailing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #0a0a0a;
+    --graphite:#1c1c1e;
+    --chrome:  #d4d4d8;
+    --shine:   #e8c84a;   /* signature gold accent */
+    --white:   #f5f5f5;
+    --glass:   rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.12);
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--black);
+    overflow: hidden;
+  }
+
+  /* ── Animated background ── */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,200,74,0.12) 0%, transparent 70%),
+      linear-gradient(180deg, #0f0f0f 0%, #0a0a0a 100%);
+  }
+
+  /* Moving shine sweep */
+  .bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(232,200,74,0.04) 50%,
+      transparent 60%
+    );
+    background-size: 200% 200%;
+    animation: sweep 6s ease-in-out infinite;
+  }
+
+  @keyframes sweep {
+    0%, 100% { background-position: -100% 0; }
+    50%       { background-position: 200% 0; }
+  }
+
+  /* ── Card ── */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(400px, 92vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 48px 28px 40px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* ── Profile photo ── */
+  .avatar-wrap {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 20px;
+  }
+
+  .avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(var(--shine) 0deg 90deg, transparent 90deg 360deg);
+    animation: spin 4s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .avatar-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--graphite);
+  }
+
+  .avatar {
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    background: var(--graphite);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Placeholder icon shown when no photo is set */
+  .avatar-placeholder {
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    border-radius: 50%;
+    background: var(--graphite);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar-placeholder svg {
+    width: 44px;
+    height: 44px;
+    opacity: 0.4;
+  }
+
+  /* Upload label */
+  .avatar-upload {
+    position: absolute;
+    inset: 4px;
+    z-index: 2;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.55);
+    opacity: 0;
+    transition: opacity .2s;
+    font-size: 11px;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .avatar-wrap:hover .avatar-upload { opacity: 1; }
+
+  #photoInput { display: none; }
+
+  /* ── Text ── */
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 7vw, 34px);
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-align: center;
+    line-height: 1;
+  }
+
+  .brand-name span {
+    color: var(--shine);
+  }
+
+  .tagline {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    text-align: center;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--shine);
+    border-radius: 1px;
+    margin: 24px 0;
+    opacity: 0.7;
+  }
+
+  /* ── Links ── */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s, background .15s;
+    cursor: pointer;
+  }
+
+  .link-btn:active { transform: scale(0.97); }
+
+  /* Primary — Book Now */
+  .link-btn.primary {
+    background: var(--shine);
+    color: var(--black);
+    box-shadow: 0 4px 24px rgba(232,200,74,0.25);
+  }
+
+  .link-btn.primary:hover {
+    background: #f0d85a;
+    box-shadow: 0 6px 32px rgba(232,200,74,0.4);
+    transform: translateY(-1px);
+  }
+
+  /* Secondary — Contact */
+  .link-btn.secondary {
+    background: var(--glass);
+    color: var(--white);
+    border: 1px solid var(--glass-border);
+  }
+
+  .link-btn.secondary:hover {
+    background: rgba(255,255,255,0.11);
+    border-color: rgba(255,255,255,0.22);
+    transform: translateY(-1px);
+  }
+
+  /* ── Split contact button ── */
+  .split-btn-wrap {
+    display: flex;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    transition: border-color .15s;
+  }
+
+  .split-btn-wrap:hover {
+    border-color: rgba(255,255,255,0.22);
+  }
+
+  .split-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--glass);
+    transition: background .15s, transform .15s;
+    border: none;
+  }
+
+  .split-main:hover {
+    background: rgba(255,255,255,0.11);
+  }
+
+  .split-main:active { transform: scale(0.97); }
+
+  .split-divider-v {
+    width: 1px;
+    background: var(--glass-border);
+    flex-shrink: 0;
+  }
+
+  .split-save {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 18px;
+    background: var(--glass);
+    border: none;
+    border-left: 1px solid var(--glass-border);
+    color: var(--shine);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background .15s, color .15s;
+    flex-shrink: 0;
+  }
+
+  .split-save:hover {
+    background: rgba(232,200,74,0.1);
+    color: #f0d85a;
+  }
+
+  .split-save:active { transform: scale(0.95); }
+
+  /* ── Toast notification ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--graphite);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--glass-border);
+    opacity: 0;
+    transition: opacity .25s, transform .25s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── Background upload ── */
+  .bg-upload-btn {
+    margin-top: 32px;
+    background: none;
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: color .2s, border-color .2s;
+  }
+
+  .bg-upload-btn:hover {
+    color: var(--chrome);
+    border-color: rgba(255,255,255,0.35);
+  }
+
+  #bgInput { display: none; }
+
+  /* ── Custom background image ── */
+  .bg.has-photo {
+    background-image: var(--bg-photo);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg.has-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" id="bgLayer"></div>
+
+<div class="card">
+
+  <!-- Profile photo -->
+  <div class="avatar-wrap">
+    <div class="avatar-placeholder" id="avatarPlaceholder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#d4d4d8" stroke-width="1.5">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+    </div>
+    <img class="avatar" id="avatarImg" src="" alt="Profile" style="display:none;" />
+    <label class="avatar-upload" for="photoInput">Tap to<br>add photo</label>
+    <input type="file" id="photoInput" accept="image/*" />
+  </div>
+
+  <h1 class="brand-name">Pure Shine <span>Detailing</span></h1>
+  <p class="tagline">Full service detail</p>
+
+  <div class="divider"></div>
+
+  <div class="links">
+    <a class="link-btn primary" href="https://amarilyshall-web.github.io/Pureshinebase/" target="_blank" rel="noopener">
+      <!-- calendar icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      Book Now
+    </a>
+
+    <!-- Split contact button -->
+    <div class="split-btn-wrap">
+      <a class="split-main secondary" href="tel:8602052354">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.4 2 2 0 0 1 3.05 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.1a16 16 0 0 0 6.07 6.07l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/>
+        </svg>
+        I'm Here to Help
+      </a>
+      <button class="split-save" onclick="saveContact()" title="Save contact">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        <span>Save</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <label class="bg-upload-btn" for="bgInput">+ Set background image</label>
+  <input type="file" id="bgInput" accept="image/*" />
+
+</div>
+
+<div class="toast" id="toast">Contact saved!</div>
+
+<script>
+  // Save contact as vCard
+  function saveContact() {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:Pure Shine Detailing',
+      'ORG:Pure Shine Detailing',
+      'TEL;TYPE=CELL:+18602052354',
+      'URL:https://amarilyshall-web.github.io/Pureshinebase/',
+      'END:VCARD'
+    ].join('\r\n');
+
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Pure-Shine-Detailing.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    // Show toast
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // Profile photo
+  document.getElementById('photoInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.getElementById('avatarImg');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+      document.getElementById('avatarPlaceholder').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Background image
+  document.getElementById('bgInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const bg = document.getElementById('bgLayer');
+      bg.style.setProperty('--bg-photo', `url("${ev.target.result}")`);
+      bg.classList.add('has-photo');
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
+
+</body>
+</html>
